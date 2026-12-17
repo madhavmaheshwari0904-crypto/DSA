@@ -11,9 +11,8 @@ class Solution(object):
                 return True
             elif len(x)!=len(y)  or Counter(x) != Counter(y):
                 return False 
-            key=(x,y)
-            if key in dp:
-                return dp[key]
+            if (x,y) in dp:
+                return dp[(x,y)]
             n=len(x)
             for k in range(1,n):
                 if solve(x[:k],y[:k],dp) and solve(x[k:],y[k:],dp):
